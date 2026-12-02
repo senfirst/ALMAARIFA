@@ -368,5 +368,56 @@ $('res').addEventListener('click',function(e){
 });
 render();
 </script>
+  <!-- À coller juste avant </body>. Ce script devient le seul gestionnaire du menu mobile. -->
+<script id="mobile-nav-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  function burger(){return document.querySelector('.burger')}
+  function isOpen(){return body.classList.contains('nav-open')}
+  function setOpen(open){
+    body.classList.toggle('nav-open',open);
+    root.classList.toggle('nav-lock',open);
+    var b=burger();
+    if(b){
+      b.setAttribute('aria-expanded',open?'true':'false');
+      b.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+    }
+  }
+
+  // Sort le panneau de l'en-tête : il se positionne alors par rapport à l'écran
+  var panel=document.querySelector('.mobile-nav');
+  if(panel&&panel.parentElement!==body){body.appendChild(panel);}
+
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    // Burger : neutralise tout ancien écouteur (évite la double bascule)
+    if(t.closest('.burger')){
+      e.preventDefault();e.stopImmediatePropagation();
+      setOpen(!isOpen());return;
+    }
+    if(!isOpen())return;
+    // Choix d'une rubrique (les <summary> des sous-menus ne ferment pas le menu)
+    if(t.closest('.mobile-nav a')){setOpen(false);return;}
+    // Clic à l'extérieur (voile ou page)
+    if(!t.closest('.mobile-nav')&&!t.closest('.site-header')){setOpen(false);}
+  },true);
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&isOpen()){
+      setOpen(false);
+      var b=burger();if(b)b.focus();
+    }
+  });
+
+  // Retour au mode bureau : on referme et on déverrouille le défilement
+  var mq=window.matchMedia('(min-width:1366px)');
+  var onChange=function(m){if(m.matches)setOpen(false)};
+  if(mq.addEventListener)mq.addEventListener('change',onChange);
+  else if(mq.addListener)mq.addListener(onChange);
+
+  setOpen(false);
+})();
+</script>
 </body>
 </html>
