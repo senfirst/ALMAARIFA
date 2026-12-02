@@ -1496,6 +1496,7 @@ html[dir=rtl] .step-item::before{left:auto;right:-30px}
 </script>
   <!-- ===== MENU DE NAVIGATION (hamburger + tiroir) — à coller juste avant </body> ===== -->
 <!-- À coller juste avant </body>. Ce script devient le seul gestionnaire du menu mobile. -->
+<!-- À coller juste avant </body>. Ce script devient le seul gestionnaire du menu mobile. -->
 <script id="mobile-nav-js">
 (function(){
   var root=document.documentElement, body=document.body;
@@ -1510,6 +1511,10 @@ html[dir=rtl] .step-item::before{left:auto;right:-30px}
       b.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
     }
   }
+
+  // Sort le panneau de l'en-tête : il se positionne alors par rapport à l'écran
+  var panel=document.querySelector('.mobile-nav');
+  if(panel&&panel.parentElement!==body){body.appendChild(panel);}
 
   document.addEventListener('click',function(e){
     var t=e.target;
